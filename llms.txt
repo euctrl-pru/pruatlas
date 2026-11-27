@@ -13,6 +13,7 @@ level helper, the code for plotting a map of the Germany country FIR and
 ANSP is as follows:
 
 ``` r
+
 library(sf)
 library(pruatlas)
 fl <- 300
@@ -27,6 +28,7 @@ area at flight level 300](reference/figures/README-lf-fir-2.png)
 Or EUROCONTROL’s Member States FIR area:
 
 ``` r
+
 ms <- "BI|E.|L.|UD|UG|GM|UK|GC"
 plot_country_fir(icao_id = ms, "EUROCONTROL Member States", buffer = 350, fl = 200)
 ```
@@ -72,6 +74,7 @@ instructions for directions.
 In order to install `pruatlas` you need to run:
 
 ``` r
+
 library(remotes)
 install_github("euctrl-pru/pruatlas")
 ```
@@ -94,6 +97,7 @@ In order to build the relevant `pkgdown` web pages, execute the
 following code:
 
 ``` r
+
 
 # How to build the pkgdown from behind proxied Internet
 library(withr)

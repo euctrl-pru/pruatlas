@@ -1,6 +1,7 @@
 # EUROCONTROL Maps
 
 ``` r
+
 library(pruatlas)
 library(dplyr)
 library(sf)
@@ -17,6 +18,7 @@ library(purrr)
 Let’s plot Italian FIR at FL300
 
 ``` r
+
 plot_country_fir("LI", "Italy", fl = 300)
 ```
 
@@ -27,6 +29,7 @@ For UK, things are more complicated because it has also an Oceanic bit
 of volume
 
 ``` r
+
 plot_country_fir("EG", "UK (oceanic)", fl = 200)
 ```
 
@@ -36,6 +39,7 @@ plot_country_fir("EG", "UK (oceanic)", fl = 200)
 So to plot the *continental* part only we need to split things:
 
 ``` r
+
 uk_continental <- firs_nm_406 %>%
   dplyr::filter(icao == "EG", min_fl <= 0, 0 <= max_fl) %>%
   dplyr::filter(!(code %in% c("EGGXFIR", "EGGX")))
@@ -52,6 +56,7 @@ plot_country_fir(
 ### Aiport location in FIR
 
 ``` r
+
 # some airports
 apts <- tibble::tribble(
    ~ICAO_CODE, ~IATA_CODE,               ~LON,    ~LAT,           ~NAME,
@@ -111,6 +116,7 @@ For plotting EUROCONTROL Member States’ FIR area we can select and merge
 the various airspaces:
 
 ``` r
+
 plot_country_fir(icao_id = "BI|E.|L.|UD|UG|GM|UK|GC",
                  "EUROCONTROL",
                  buffer = 350,
@@ -123,6 +129,7 @@ plot_country_fir(icao_id = "BI|E.|L.|UD|UG|GM|UK|GC",
 ### All Member States FIRs
 
 ``` r
+
 ms_codes <- member_states %>% 
   # filter out Germany (military, no specific FIR),
   #   Luxembourg (managed by Belgium) and Monaco (managed by France)
@@ -167,6 +174,7 @@ site](https://www.eurocontrol.int/publication/route-state-overflown-rso-distance
 This package stores a real file as an example.
 
 ``` r
+
 bo <- system.file("extdata", "sbm_bz_20200527.txt", package = "pruatlas")
 crco <- readr::read_lines(bo) %>%
   parse_airspace_crco() %>% 
@@ -188,6 +196,7 @@ level 200](eurocontrol-maps_files/figure-html/crco-1.png)
 ### ECAC Oceanic
 
 ``` r
+
 ecac_oceanic() %>% 
   plot_country_fir(icao_id = "ECOC",
                    name = "ECAC Oceanic",
@@ -200,6 +209,7 @@ area](eurocontrol-maps_files/figure-html/ecac-oc-1.png)
 ### ECAC North West
 
 ``` r
+
 ecac_northwest() %>% 
   plot_country_fir(icao_id = "ECNW",
                    name = "ECAC North West",
@@ -212,6 +222,7 @@ area](eurocontrol-maps_files/figure-html/ecac-nw-1.png)
 ### ECAC South West
 
 ``` r
+
 ecac_southwest() %>% 
   plot_country_fir(icao_id = "ECSW",
                    name = "ECAC South West",
@@ -224,6 +235,7 @@ area](eurocontrol-maps_files/figure-html/ecac-sw-1.png)
 ### ECAC North East
 
 ``` r
+
 ecac_northeast() %>% 
   plot_country_fir(icao_id = "ECNE",
                    name = "ECAC North East",
@@ -236,6 +248,7 @@ area](eurocontrol-maps_files/figure-html/ecac-ne-1.png)
 ### ECAC South East
 
 ``` r
+
 ecac_southeast() %>% 
   plot_country_fir(icao_id = "ECSE",
                    name = "ECAC South East",
@@ -248,6 +261,7 @@ area](eurocontrol-maps_files/figure-html/ecac-se-1.png)
 ### Complete ECAC
 
 ``` r
+
 ecac_region() %>% 
   plot_country_fir(icao_id = "ECAC",
                    name = "ECAC",
@@ -262,6 +276,7 @@ area](eurocontrol-maps_files/figure-html/ecac-whole-1.png)
 `st_segmentize` improved things but THIS IS still BAD!
 
 ``` r
+
 firs <- system.file("extdata", "icao_firs.geojson", package = "pruatlas") %>% 
   read_sf() %>% 
   rename(icao = icao_code)
