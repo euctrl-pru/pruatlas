@@ -1,0 +1,7 @@
+The data embedded in this package is to be meant for map plotting purposes only.
+In particular, FIRs and ANSPs are not updated frequently and they are a
+simplified version with respect to what each State publishes in its AIP or what
+ICAO distributes.
+There is no quality garantee or formal operational status attached to them.
+If you use this package and/or its datasets, we would appreciate referencing
+this package and this disclaimer.
