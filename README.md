@@ -15,7 +15,9 @@ page](https://github.com/euctrl-pru/pruatlas/issues) and eventually file
 a bug or a feature request.
 
 The `pruatlas` package provides helpers for generating maps of interest
-for PRU publications.
+for PRU publications.\
+Please read the `DISCLAIMER` file regarding the usage of the data
+embedded in this package.
 
 There are both high and low level facilities. For an example of a high
 level helper, the code for plotting a map of the Germany country FIR and

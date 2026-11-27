@@ -26,7 +26,8 @@ the [issues page](https://github.com/euctrl-pru/pruatlas/issues) and eventually 
 a bug or a feature request.
 
 
-The `pruatlas` package provides helpers for generating maps of interest for PRU publications.
+The `pruatlas` package provides helpers for generating maps of interest for PRU publications.  
+Please read the `DISCLAIMER` file regarding the usage of the data embedded in this package.
 
 
 There are both high and low level facilities.
